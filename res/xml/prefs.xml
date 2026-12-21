@@ -2,6 +2,28 @@
 
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <PreferenceCategory android:title="@string/category_trackers">
+
+        <CheckBoxPreference
+            android:defaultValue="true"
+            android:key="pref_clean_trackers"
+            android:title="@string/pref_clean_trackers_title"
+            android:summary="@string/pref_clean_trackers_summary" />
+
+        <CheckBoxPreference
+            android:defaultValue="true"
+            android:key="pref_clean_shared"
+            android:title="@string/pref_clean_shared_title"
+            android:summary="@string/pref_clean_shared_summary" />
+
+        <CheckBoxPreference
+            android:defaultValue="true"
+            android:key="pref_clean_clipboard"
+            android:title="@string/pref_clean_clipboard_title"
+            android:summary="@string/pref_clean_clipboard_summary" />
+
+    </PreferenceCategory>
+
     <PreferenceCategory android:title="@string/category_unshort">
 
         <CheckBoxPreference
@@ -53,7 +75,7 @@
             android:summary="@string/pref_support_summary">
             <intent
                 android:action="android.intent.action.VIEW"
-                android:data="http://forum.xda-developers.com/showthread.php?t=2603868" />
+                android:data="https://github.com/kherio/UrlSentinel" />
         </Preference>
 
         <Preference
@@ -87,7 +109,7 @@
             android:summary="@string/pref_submit_summary">
             <intent
                 android:action="android.intent.action.VIEW"
-                android:data="https://docs.google.com/forms/d/1R_jgpNa_uDPB9NVSnKa3dlDLQF2bWDnjJL1RI9kheYM/viewform?usp=send_form" />
+                android:data="https://github.com/kherio/UrlSentinel/issues" />
         </Preference>
 
     </PreferenceCategory>

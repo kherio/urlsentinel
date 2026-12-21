@@ -1,8 +1,8 @@
 <resources>
 
-    <string name="app_name">CrappaLinks</string>
-    <string name="pref_support_title">CrappaLinks</string>
-    <string name="pref_support_summary">Coded by GermainZ. Tap to visit the support thread</string>
+    <string name="app_name">UrlSentinel</string>
+    <string name="pref_support_title">UrlSentinel</string>
+    <string name="pref_support_summary">Fork of CrappaLinks by GermainZ. Tap to open the project page</string>
     <string name="pref_xposed_title">Xposed Framework</string>
     <string name="pref_xposed_summary">This module uses the Xposed Framework by rovo89 and Tungstwenty</string>
     <string name="pref_jsoup_title">jsoup</string>
@@ -20,9 +20,16 @@
     <string name="pref_use_long_url_title">Use Unshorten.It!</string>
     <string name="pref_use_long_url_summary">Unshorten URLs using the Unshorten.It! API</string>
     <string name="pref_show_app_icon_title">Show launcher icon</string>
-    <string name="pref_show_app_icon_summary">Disable to hide CrappaLink\'s launcher icon</string>
+    <string name="pref_show_app_icon_summary">Disable to hide UrlSentinel\'s launcher icon</string>
     <string name="pref_submit_title">Submit new URLs</string>
-    <string name="pref_submit_summary">Submit URL shorteners/maskers that you\'d like to see added</string>
+    <string name="pref_submit_summary">Report URL shorteners, maskers or trackers you\'d like to see added</string>
+    <string name="category_trackers">Tracker cleaning</string>
+    <string name="pref_clean_trackers_title">Clean opened links</string>
+    <string name="pref_clean_trackers_summary">Remove tracking parameters (utm_*, fbclid, gclid, si…) from links you open</string>
+    <string name="pref_clean_shared_title">Clean shared links</string>
+    <string name="pref_clean_shared_summary">Remove tracking parameters from URLs in text you share</string>
+    <string name="pref_clean_clipboard_title">Clean copied links</string>
+    <string name="pref_clean_clipboard_summary">Remove tracking parameters when a single URL is copied to the clipboard</string>
     <string name="category_unshort">Unshorten URLs</string>
     <string name="category_about">About</string>
     <string name="category_other">Other</string>

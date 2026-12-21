@@ -1,4 +1,4 @@
-package com.germainz.crappalinks;
+package com.kherio.urlsentinel;
 
 import android.app.Activity;
 import android.content.Context;
@@ -39,14 +39,20 @@ public class Resolver extends Activity {
 
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        SharedPreferences sharedPreferences = getSharedPreferences("com.germainz.crappalinks_preferences",
+        SharedPreferences sharedPreferences = getSharedPreferences("com.kherio.urlsentinel_preferences",
                 Context.MODE_WORLD_READABLE);
         toastType = sharedPreferences.getString("pref_toast_type", TOAST_NONE);
         confirmOpen = sharedPreferences.getBoolean("pref_confirm_open", false);
         resolveAllWhen = sharedPreferences.getString("pref_resolve_all_when", "ALWAYS");
         // Still called pref_use_long_url for backwards compatibility, as we used to use longurl.org instead.
         useUnshortenIt = sharedPreferences.getBoolean("pref_use_long_url", false);
-        new ResolveUrl().execute(getIntent().getDataString());
+        // Exported activity: only ever fetch plain http(s) URLs.
+        String data = getIntent().getDataString();
+        if (data == null || !(data.startsWith("http://") || data.startsWith("https://"))) {
+            finish();
+            return;
+        }
+        new ResolveUrl().execute(data);
         /* Ideally, this would be a service, but we're redirecting intents via Xposed.
          * We finish the activity immediately so that the user can still interact with the
          * foreground app while we unshorten the URL in the background.
@@ -119,7 +125,7 @@ public class Resolver extends Activity {
                         .appendQueryParameter("responseFormat", "json").appendQueryParameter("apiKey", UNSHORTEN_IT_API_KEY);
                 String requestUrl = builder.build().toString();
                 c = (HttpURLConnection) new URL(requestUrl).openConnection();
-                c.setRequestProperty("User-Agent", "CrappaLinks");
+                c.setRequestProperty("User-Agent", "UrlSentinel");
                 c.setConnectTimeout(10000);
                 c.setReadTimeout(15000);
                 c.connect();
@@ -130,8 +136,8 @@ public class Resolver extends Activity {
                             new InputStreamReader(c.getInputStream())).readLine());
                     if (jsonObject.has("error")) {
                         connectionError = true;
-                        Log.e("CrappaLinks", requestUrl);
-                        Log.e("CrappaLinks", jsonObject.toString());
+                        Log.e("UrlSentinel", requestUrl);
+                        Log.e("UrlSentinel", jsonObject.toString());
                         return url;
                     } else {
                         return jsonObject.getString("fullurl");
@@ -204,7 +210,7 @@ public class Resolver extends Activity {
                 if (!noConnectionError && !connectionError && toastType.equals(TOAST_DETAILED))
                     Toast.makeText(context, getString(R.string.toast_message_done) + uri, Toast.LENGTH_LONG).show();
                 Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(uri));
-                intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK).putExtra("crappalinks", "");
+                intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK).putExtra("urlsentinel", "");
                 startActivity(intent);
             }
         }
