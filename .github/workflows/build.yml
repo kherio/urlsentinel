@@ -1,0 +1,30 @@
+name: Build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Check TrackerCleaner
+        run: |
+          mkdir -p /tmp/out
+          javac -d /tmp/out src/com/kherio/urlsentinel/TrackerCleaner.java check/TrackerCleanerCheck.java
+          java -cp /tmp/out TrackerCleanerCheck
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.14.3'
+      - name: Build debug APK
+        run: gradle assembleDebug --stacktrace
+      - uses: actions/upload-artifact@v4
+        with:
+          name: UrlSentinel-debug
+          path: build/outputs/apk/debug/*.apk

@@ -1,7 +1,7 @@
 <resources>
 
-    <string name="app_name">CrappaLinks</string>
-    <string name="pref_support_title">CrappaLinks</string>
+    <string name="app_name">UrlSentinel</string>
+    <string name="pref_support_title">UrlSentinel</string>
     <string name="pref_support_summary">开发者：GermainZ。点击访问支持页面。</string>
     <string name="pref_xposed_title">Xposed 框架</string>
     <string name="pref_xposed_summary">本模块使用由 rovo89 与 Tungstwenty 开发的 Xposed 框架。</string>

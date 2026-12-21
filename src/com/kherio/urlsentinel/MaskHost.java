@@ -1,11 +1,9 @@
-package com.germainz.crappalinks;
+package com.kherio.urlsentinel;
 
 import android.net.Uri;
 
-import java.io.UnsupportedEncodingException;
 import java.net.URI;
 import java.net.URISyntaxException;
-import java.net.URLDecoder;
 
 public class MaskHost {
     public String URL;
@@ -58,11 +56,10 @@ public class MaskHost {
             e.printStackTrace();
         }
 
-        try {
-            return Uri.parse(URLDecoder.decode(newUrl, "UTF-8"));
-        } catch (UnsupportedEncodingException e) {
-            e.printStackTrace();
-            return originalUrl;
-        }
+        // getQueryParameter() already decoded the value once. Only decode again if what we have
+        // isn't a URL yet (some maskers double-encode); never turn '+' into a space.
+        if (!newUrl.regionMatches(true, 0, "http", 0, 4))
+            newUrl = Uri.decode(newUrl);
+        return Uri.parse(newUrl);
     }
 }

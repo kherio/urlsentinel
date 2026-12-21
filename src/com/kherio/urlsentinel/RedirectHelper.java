@@ -1,4 +1,4 @@
-package com.germainz.crappalinks;
+package com.kherio.urlsentinel;
 
 import java.net.MalformedURLException;
 import java.net.URI;
@@ -24,8 +24,9 @@ public class RedirectHelper {
      * Return true if the host is a known URL shortener
      */
     public static boolean isRedirect(String host) {
+        if (host == null) return false;
         for (String redirectHost : REDIRECT_HOSTS) {
-            if (host.endsWith(redirectHost))
+            if (TrackerCleaner.hostMatches(host, redirectHost))
                 return true;
         }
         return false;

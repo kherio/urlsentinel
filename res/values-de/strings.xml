@@ -1,7 +1,7 @@
 <resources>
 
-    <string name="app_name">CrappaLinks</string>
-    <string name="pref_support_title">CrappaLinks</string>
+    <string name="app_name">UrlSentinel</string>
+    <string name="pref_support_title">UrlSentinel</string>
     <string name="pref_support_summary">Programmiert von GermainZ</string>
     <string name="pref_xposed_title">Xposed Framework</string>
     <string name="pref_xposed_summary">Dieses Modul nutzt das Xposed Framework von rovo89 und Tungstwenty</string>

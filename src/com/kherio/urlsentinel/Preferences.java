@@ -1,4 +1,4 @@
-package com.germainz.crappalinks;
+package com.kherio.urlsentinel;
 
 import android.app.Activity;
 import android.content.ComponentName;
@@ -33,7 +33,7 @@ public class Preferences extends Activity {
                     int state = (Boolean) newValue ? PackageManager.COMPONENT_ENABLED_STATE_ENABLED :
                             PackageManager.COMPONENT_ENABLED_STATE_DISABLED;
                     final ComponentName alias = new ComponentName(getActivity(),
-                            "com.germainz.crappalinks.Preferences-Alias");
+                            "com.kherio.urlsentinel.PreferencesAlias");
                     PackageManager packageManager = getActivity().getPackageManager();
                     packageManager.setComponentEnabledSetting(alias, state, PackageManager.DONT_KILL_APP);
                     return true;

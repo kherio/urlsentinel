@@ -1,4 +1,4 @@
-package com.germainz.crappalinks;
+package com.kherio.urlsentinel;
 
 import android.app.Activity;
 import android.app.AlertDialog;
@@ -19,7 +19,7 @@ public class ConfirmDialog extends Activity {
                 switch (i) {
                     case DialogInterface.BUTTON_POSITIVE:
                         Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(uri));
-                        intent.putExtra("crappalinks", "");
+                        intent.putExtra("urlsentinel", "");
                         intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                         startActivity(intent);
                         break;
