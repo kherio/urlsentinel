@@ -33,10 +33,16 @@ Testing the cleaner
     javac -d /tmp/out src/com/kherio/urlsentinel/TrackerCleaner.java check/TrackerCleanerCheck.java
     java -cp /tmp/out TrackerCleanerCheck
 
+Building
+--------
+GitHub Actions builds a debug APK on every push (artifact `UrlSentinel-debug`). Locally:
+`gradle assembleDebug` (AGP 8.5, Gradle 8.14, JDK 17).
+
 Status
 ------
-The Android module itself has not been built or tested on a device yet. It uses the legacy Xposed
-API; the manifest declares `xposedsharedprefs` so the settings can be read on recent Android.
+It compiles, but it has not been run on a device yet. It uses the legacy Xposed API, which Vector
+still supports. The manifest declares `xposedsharedprefs` so the settings can be read on recent
+Android; `targetSdk` stays at 23 because the settings use `MODE_WORLD_READABLE`.
 
 Credits
 -------
